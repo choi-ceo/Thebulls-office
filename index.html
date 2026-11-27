@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>더불스 비서실</title>
+<meta name="description" content="더불스 · 최쎄오 전용 비서실 대시보드">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="더불스 비서실">
+<meta name="theme-color" content="#f7efe2">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="office-map.png">
+<style>
+  :root{
+    --cream:#f7efe2;
+    --cream2:#fbf6ec;
+    --card:#fffdf8;
+    --brown:#6f4526;
+    --brown-dark:#4a2c17;
+    --brown-mid:#8a5a34;
+    --line:#ecdfcd;
+    --text:#3a2718;
+    --muted:#8d7765;
+    --green:#2e9e6b;
+    --green-bg:#e5f4ea;
+    --red:#c0492f;
+    --red-bg:#fbe8e2;
+    --warn:#a96a10;
+    --warn-bg:#fbf0dc;
+    --shadow:0 6px 20px rgba(96,62,32,.09);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% 0%, #fdf8ef 0%, #f7efe2 55%, #f2e7d6 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    line-height:1.5;
+  }
+  body.lock{overflow:hidden}
+  .app{
+    max-width:430px;margin:0 auto;
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));
+  }
+
+  /* ── header ── */
+  .hd{display:flex;align-items:center;gap:11px}
+  .avatar{
+    flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(160deg,#f6e6c8,#eed7ae);
+    border:1.5px solid #e3cda5;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;line-height:1;
+    box-shadow:0 3px 10px rgba(120,82,40,.13);
+  }
+  .hd-txt{flex:1 1 auto;min-width:0}
+  .hd-txt h1{
+    margin:0;font-size:23px;font-weight:800;letter-spacing:-.6px;color:#2f1e10;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .hd-sub{
+    margin-top:2px;font-size:12.5px;color:var(--muted);font-weight:500;
+    display:flex;align-items:center;gap:5px;min-width:0;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto;box-shadow:0 0 0 3px rgba(46,158,107,.14)}
+  .hd-sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .status{
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    background:var(--green-bg);color:#1f7a4d;
+    border:1px solid #cfe9d9;
+    padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;
+  }
+  .status i{width:6px;height:6px;border-radius:50%;background:#25a06a;display:block}
+
+  /* ── tabs ── */
+  .tabs{display:flex;gap:6px;margin-top:15px}
+  .tab{
+    flex:1 1 0;min-width:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:8px 2px 7px;border-radius:15px;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 2px 6px rgba(110,74,38,.05);
+    font:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.5px;color:#6a5341;
+    cursor:pointer;transition:transform .12s ease, background .18s ease, color .18s ease;
+  }
+  .tab .ic{font-size:16px;line-height:1.15}
+  .tab:active{transform:scale(.96)}
+  .tab.on{
+    background:linear-gradient(165deg,#8a5a34,#6f4526);
+    border-color:#5f3a20;color:#fff8ee;
+    box-shadow:0 6px 16px rgba(96,56,26,.28);
+  }
+
+  /* ── hero ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);
+  }
+  .hero{margin-top:14px;padding:15px 15px 16px;background:linear-gradient(170deg,#fffdf8,#fdf6ea)}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:#f6ead6;border:1px solid #ecd9bb;color:#7a5228;
+    padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  }
+  .hero h2{margin:10px 0 0;font-size:18px;font-weight:800;letter-spacing:-.5px;line-height:1.38;color:#2f1e10}
+  .hero p{margin:7px 0 0;font-size:13px;color:#7c6553;line-height:1.55}
+
+  /* ── chips ── */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#fffdf8;border:1px solid var(--line);color:#6d5745;
+    padding:7px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;
+    box-shadow:0 1px 3px rgba(110,74,38,.05);
+  }
+  button.chip{font-family:inherit;cursor:pointer}
+  .chip.dim{opacity:.55}
+
+  /* ── map ── */
+  .map-card{margin-top:14px;padding:9px;border-radius:24px}
+  .map{position:relative;border-radius:18px;overflow:hidden;background:#f4e9d8}
+  .map img{display:block;width:100%;height:auto}
+  .pin{
+    position:absolute;left:0;top:0;
+    transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 9px;border-radius:999px;
+    background:rgba(255,253,248,.96);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 4px 10px rgba(84,52,24,.28), 0 1px 0 rgba(255,255,255,.7) inset;
+    font:inherit;font-size:11px;font-weight:800;letter-spacing:-.4px;color:#4b3220;white-space:nowrap;
+    cursor:pointer;transition:transform .12s ease;
+  }
+  .pin span{font-size:12px;line-height:1}
+  .pin:active{transform:translate(-50%,-50%) scale(.93)}
+  @keyframes floaty{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
+  .map.moving .pin{animation:floaty 3.4s ease-in-out infinite}
+  .map.moving .pin:nth-child(3){animation-delay:.5s}
+  .map.moving .pin:nth-child(4){animation-delay:1s}
+  .map.moving .pin:nth-child(5){animation-delay:1.5s}
+  .map.moving .pin:nth-child(6){animation-delay:2s}
+  @media (prefers-reduced-motion:reduce){.map.moving .pin{animation:none}}
+
+  /* ── section ── */
+  .sec{margin-top:16px}
+  .sec-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+  .sec-hd h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.4px;color:#5d4128}
+  .sec-hd .sub{font-size:11px;color:var(--muted);font-weight:600}
+
+  /* ── rows ── */
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{padding:12px 13px}
+  .row-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .row-t{font-size:13.5px;font-weight:750;letter-spacing:-.35px;line-height:1.4;color:#33210f}
+  .row-t a{color:inherit;text-decoration:none;border-bottom:1px solid #e2cbaa}
+  .row-d{margin-top:3px;font-size:12.3px;line-height:1.5;color:#836c58}
+  .tag{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.3px;
+    padding:3px 7px;border-radius:7px;background:#f3ece0;color:#7b6450;white-space:nowrap;
+  }
+  .tag.ok{background:var(--green-bg);color:#1f7a4d}
+  .tag.warn{background:var(--warn-bg);color:var(--warn)}
+  .tag.danger{background:var(--red-bg);color:var(--red)}
+  .tag.muted{background:#f1ede6;color:#948272}
+
+  .tap-list{display:flex;flex-direction:column;gap:8px}
+  .tap-row{
+    display:flex;align-items:center;gap:10px;padding:11px 13px;
+    width:100%;text-align:left;font:inherit;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 2px 7px rgba(110,74,38,.05);transition:transform .12s ease;
+  }
+  .tap-row:active{transform:scale(.985)}
+  .tap-emoji{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:#f6ecdc;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+  }
+  .tap-txt{flex:1 1 auto;min-width:0}
+  .tap-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.4px;color:#33210f}
+  .tap-txt small{display:block;font-size:11.3px;color:#8d7765;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chev{flex:0 0 auto;color:#c5ab8c;font-size:15px;font-weight:800}
+
+  .updated{
+    margin:18px 4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:10.8px;color:#a08b78;line-height:1.5;
+  }
+  .foot{margin:7px 4px 0;font-size:10.4px;color:#b09c88;line-height:1.5}
+  @media (max-width:360px){
+    .tab{font-size:9.5px;padding:7px 1px}
+    .hd-txt h1{font-size:21px}
+    .hero h2{font-size:17px}
+    .pin{font-size:10px;padding:4px 7px}
+    .pin span{font-size:11px}
+  }
+  .updated button{
+    font:inherit;font-size:10.8px;font-weight:700;color:#8a6a4c;
+    background:#fffdf8;border:1px solid var(--line);border-radius:999px;padding:5px 9px;cursor:pointer;
+  }
+
+  /* ── sheet ── */
+  .sheet-bg{
+    position:fixed;inset:0;z-index:40;background:rgba(58,36,18,.42);
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+  }
+  .sheet-bg.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;z-index:50;left:0;right:0;bottom:0;margin:0 auto;max-width:430px;
+    background:#fffdf9;border-radius:24px 24px 0 0;
+    padding:8px 17px calc(16px + env(safe-area-inset-bottom));
+    max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.85,.25,1);
+    box-shadow:0 -12px 40px rgba(80,48,20,.2);
+  }
+  .sheet.on{transform:translateY(0)}
+  .grab{width:38px;height:4px;border-radius:99px;background:#e6d8c4;margin:5px auto 12px}
+  .sheet-hd{display:flex;align-items:center;gap:10px}
+  .sheet-hd .tap-emoji{width:38px;height:38px;font-size:19px}
+  .sheet-hd .who{flex:1 1 auto;min-width:0}
+  .sheet-hd h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.5px;color:#2f1e10}
+  .sheet-hd p{margin:1px 0 0;font-size:11.5px;color:#8d7765}
+  .sheet-lead{
+    margin:12px 0 0;padding:11px 12px;border-radius:13px;
+    background:#fbf3e5;border:1px solid #f0e0c7;
+    font-size:13px;font-weight:750;letter-spacing:-.35px;color:#5b3c20;line-height:1.45;
+  }
+  .sheet .rows{margin-top:11px}
+  .sheet .row{padding:11px 12px}
+  .sheet-actions{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    flex:1 1 0;padding:12px 10px;border-radius:14px;border:1px solid var(--line);
+    font:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+    background:#fffdf8;color:#6d5238;
+  }
+  .btn.primary{background:linear-gradient(165deg,#8a5a34,#6f4526);border-color:#5f3a20;color:#fff8ee;box-shadow:0 5px 14px rgba(96,56,26,.24)}
+  .btn:active{transform:scale(.985)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <div class="avatar" id="avatar">👑</div>
+    <div class="hd-txt">
+      <h1 id="appTitle">더불스 비서실</h1>
+      <div class="hd-sub"><i class="dot"></i><span id="appSub">대표님 전용 · 김비서 본부</span></div>
+    </div>
+    <div class="status" id="appStatus"><i></i>가동 중</div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+
+  <p class="updated">
+    <span id="updated"></span>
+    <button type="button" id="reload">↻ 새로고침</button>
+  </p>
+  <p class="foot" id="foot"></p>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
+
+<script>
+const FALLBACK = {
+ "updated": "2026-11-27T20:15:00+09:00",
+ "updatedLabel": "11-27(금) 20:15 기준",
+ "header": {
+  "avatar": "👑",
+  "title": "더불스 비서실",
+  "sub": "대표님 전용 · 김비서 본부",
+  "status": "가동 중"
+ },
+ "chips": [
+  "✨ 움직임 ON",
+  "● 5개 파트 가동",
+  "👥 김비서 외 4파트"
+ ],
+ "hero": {
+  "badge": "👑 더불스 비서실 본부",
+  "title": "대표님, 5개 파트가 대기 중이에요",
+  "desc": "방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요."
+ },
+ "parts": [
+  {
+   "id": "hq",
+   "emoji": "🎯",
+   "name": "지휘실",
+   "role": "김비서 · 오늘 브리핑 & 전체 현황",
+   "x": 46,
+   "y": 27,
+   "tab": "meeting",
+   "tabLabel": "회의실",
+   "status": "정상 가동",
+   "tone": "ok",
+   "headline": "오늘 업무 3건 소화 · 남은 건 네이버 OTP 하나",
+   "items": [
+    {
+     "t": "오늘 일정",
+     "d": "10:00 신비한타로 → 13:00 비비푸드 미팅 → 17:30 택배송장입력",
+     "m": "3건"
+    },
+    {
+     "t": "오늘 마친 일",
+     "d": "지원사업 D-3 6건 점검·안내, 온산커피 블로그 초안 완성",
+     "m": "완료",
+     "tone": "ok"
+    },
+    {
+     "t": "막혀 있는 일",
+     "d": "the-bull 블로그 임시저장 — 2단계 인증(OTP 6자리)만 남음",
+     "m": "대기",
+     "tone": "warn"
+    },
+    {
+     "t": "답 기다리는 일",
+     "d": "아정당 PPL 회신 조건 4가지(단가·고정댓글/더보기란·시청자 연령/성비·업로드 시기)",
+     "m": "대기",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "id": "grant",
+   "emoji": "📢",
+   "name": "지원사업실",
+   "role": "매일 09:30 자동 점검 · 마감 D-day 관리",
+   "x": 17,
+   "y": 47,
+   "tab": "grants",
+   "tabLabel": "지원사업",
+   "status": "D-3 · 6건",
+   "tone": "danger",
+   "headline": "11-30(월) 마감 6건 — 주말이 끼어 오늘이 마지막 평일",
+   "items": [
+    {
+     "t": "미국 관세정책 대응 심층컨설팅 (KOTRA)",
+     "d": "원산지 판정·사전심사·검증대응 무료 맞춤 컨설팅",
+     "m": "11-30",
+     "tone": "danger"
+    },
+    {
+     "t": "미국 현지 변호사·관세사 1:1 상담 (KOTRA)",
+     "d": "통관·서류·원산지 1시간 상담 — 희망일 5일 전 신청 필수",
+     "m": "실질 오늘",
+     "tone": "danger"
+    },
+    {
+     "t": "해외규격인증획득지원 (중기부·KTR)",
+     "d": "인증·시험·컨설팅비 50~70%, 기업당 최대 1억 원",
+     "m": "11-30",
+     "tone": "danger"
+    },
+    {
+     "t": "온라인수출플랫폼 수출계약 대응 (중진공)",
+     "d": "바이어 문의 검증 + 무역전문가 1:1 계약 검토",
+     "m": "11-30",
+     "tone": "danger"
+    },
+    {
+     "t": "울주군 해외지사화 참가비 지원",
+     "d": "참가비 80%·최대 300만 원 (지사화 선정·납부 완료 기업)",
+     "m": "11-30 05:00",
+     "tone": "danger"
+    },
+    {
+     "t": "해외공공조달 시장진출 (울산경제일자리진흥원)",
+     "d": "G-PASS 취득비 90%·최대 560만 원",
+     "m": "선착순",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "id": "brand",
+   "emoji": "☕",
+   "name": "브랜드·작업실",
+   "role": "온산커피 · 깨고봉 · 최쎄오 블로그",
+   "x": 57,
+   "y": 43,
+   "tab": "work",
+   "tabLabel": "작업실",
+   "status": "초안 완료",
+   "tone": "ok",
+   "headline": "온산커피 '처용의 평온' 포스팅 초안 완료",
+   "items": [
+    {
+     "t": "블로그 초안",
+     "d": "「커피 한 잔의 여유를 조금 더 편안하게, 온산커피 '처용의 평온' 디카페인」 — 발행 아님, 임시저장만 남음",
+     "m": "완료",
+     "tone": "ok"
+    },
+    {
+     "t": "리프아트웍스 촬영본",
+     "d": "깨고봉 참기름 350ml 아카이브.zip(313MB) 다운로드 기한",
+     "m": "~12-04",
+     "tone": "warn"
+    },
+    {
+     "t": "SSG.COM 사전매장",
+     "d": "2027 설 명절 사전매장 시트 PO시스템에 기입",
+     "m": "~12-09",
+     "tone": "warn"
+    },
+    {
+     "t": "아정당 PPL",
+     "d": "회신 초안 준비됨 — 4가지 조건 답을 기다림",
+     "m": "대기",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "id": "point",
+   "emoji": "🎁",
+   "name": "포인트실",
+   "role": "무신사 무퀴즈 매일 11:30 · 적립금",
+   "x": 59,
+   "y": 66,
+   "tab": "memo",
+   "tabLabel": "메모",
+   "status": "1,686원",
+   "tone": "warn",
+   "headline": "적립금 1,686원 · 오늘 밤 50원 소멸",
+   "items": [
+    {
+     "t": "무신사 적립금",
+     "d": "1,686원 (소멸 11-27 50원·11-28 50원·12-02 49원·12-03 124원)",
+     "m": "1,686원"
+    },
+    {
+     "t": "무신사머니",
+     "d": "412원 — 계좌 등록(본인인증) 전까지 사용 불가, 12-01 전액 소멸",
+     "m": "412원",
+     "tone": "warn"
+    },
+    {
+     "t": "무퀴즈",
+     "d": "매일 11:30 자동 참여 — 오늘은 웹 보안 확인(Cloudflare)으로 막혀 앱 직접 참여",
+     "m": "매일"
+    },
+    {
+     "t": "체험단",
+     "d": "응모 75건 중 남은 37건 발표 예정(11-26 기준 당첨 0건)",
+     "m": "11-30"
+    },
+    {
+     "t": "후기 적립",
+     "d": "작성 가능한 후기 5개 — 최대 6,000원 적립",
+     "m": "5건",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "id": "lounge",
+   "emoji": "🛋️",
+   "name": "라운지",
+   "role": "12-17 성과공유회 · 개인/타로 메모",
+   "x": 82,
+   "y": 77,
+   "tab": "meeting",
+   "tabLabel": "회의실",
+   "status": "일정 등록",
+   "tone": "ok",
+   "headline": "12-17 울주군 성과공유회 등록 완료",
+   "items": [
+    {
+     "t": "울주군 마을공동체 성과공유회",
+     "d": "12-17(목) 14:00~16:00 · 울주군청 1층 문수홀 · 공동체별 2명 이상 참석",
+     "m": "등록됨",
+     "tone": "ok"
+    },
+    {
+     "t": "겹치는 일정",
+     "d": "같은 시간 기존 '울주군 마을공동체 행사' 항목 정리 여부 확인 대기",
+     "m": "미확인",
+     "tone": "warn"
+    },
+    {
+     "t": "개인 일정",
+     "d": "11-28 20:00 가족 일정 · 12-02 10:00 가족 일정",
+     "m": "예정"
+    },
+    {
+     "t": "타로",
+     "d": "11-27 오전 신비한타로 수업 소화",
+     "m": "완료",
+     "tone": "ok"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "id": "map",
+   "icon": "🗺️",
+   "label": "오피스 맵"
+  },
+  {
+   "id": "meeting",
+   "icon": "💬",
+   "label": "회의실",
+   "title": "회의실",
+   "sub": "일정 · 아침 브리핑 · 미팅",
+   "groups": [
+    {
+     "title": "오늘 · 11-27(금)",
+     "items": [
+      {
+       "t": "신비한타로 수업",
+       "d": "개인 일정",
+       "m": "10:00~12:00",
+       "tone": "ok"
+      },
+      {
+       "t": "비비푸드 미팅",
+       "d": "비지니스",
+       "m": "13:00~16:30",
+       "tone": "ok"
+      },
+      {
+       "t": "택배송장입력",
+       "d": "매일 반복",
+       "m": "17:30~18:00",
+       "tone": "ok"
+      }
+     ]
+    },
+    {
+     "title": "다가오는 일정",
+     "items": [
+      {
+       "t": "제사",
+       "d": "가족",
+       "m": "11-28(토) 20:00"
+      },
+      {
+       "t": "울주군 고향사랑 선정발표",
+       "d": "지원사업 — 결과 확인",
+       "m": "11-30(월) 11:00",
+       "tone": "danger"
+      },
+      {
+       "t": "거래처 대표 미팅",
+       "d": "비지니스",
+       "m": "11-30(월) 13:00"
+      },
+      {
+       "t": "리프이노베이션 상세페이지 온라인 교육",
+       "d": "ZOOM · 드랩아트 실습 · 참석 여부 결정 필요 (캘린더 미등록)",
+       "m": "11-30(월) 14:00~16:00",
+       "tone": "warn"
+      },
+      {
+       "t": "리리엘 마케팅 미팅",
+       "d": "비지니스",
+       "m": "12-01(화) 15:00"
+      },
+      {
+       "t": "가족 일정",
+       "d": "가족",
+       "m": "12-02(수) 10:00"
+      },
+      {
+       "t": "청창사 15기 동기 모임",
+       "d": "비지니스",
+       "m": "12-02(수) 17:00"
+      },
+      {
+       "t": "울주군 마을공동체 성과공유회",
+       "d": "울주군청 1층 문수홀 · 공동체별 2명 이상",
+       "m": "12-17(목) 14:00",
+       "tone": "ok"
+      }
+     ],
+     "note": "구글 캘린더 기준"
+    },
+    {
+     "title": "오늘 아침 브리핑 요약",
+     "items": [
+      {
+       "t": "날씨",
+       "d": "맑음 8℃ → 20℃, 강수 0%, 미세먼지 좋음(PM10 15)",
+       "m": "울주"
+      },
+      {
+       "t": "한수원 완료보고서",
+       "d": "11-23 재전송분 반송 0건으로 접수 — KPC·한수원 회신은 아직 없음",
+       "m": "진행",
+       "tone": "warn"
+      },
+      {
+       "t": "보안 주의",
+       "d": "회사 메일 Junk에 네이버 사칭 피싱 1건 — 열지 말 것",
+       "m": "주의",
+       "tone": "danger"
+      },
+      {
+       "t": "알리익스프레스",
+       "d": "반품 1건 — '반품 상품 불일치'로 환불 불가 통보",
+       "m": "종결",
+       "tone": "muted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "icon": "🗂️",
+   "label": "작업실",
+   "title": "작업실",
+   "sub": "온산커피 · 깨고봉 · 최쎄오 · 아정당",
+   "groups": [
+    {
+     "title": "오늘 만든 것",
+     "items": [
+      {
+       "t": "온산커피 '처용의 평온' 디카페인 블로그 초안",
+       "d": "제목·소제목·해시태그까지 완성. the-bull 블로그 임시저장만 남음(네이버 OTP 6자리 필요)",
+       "m": "초안 완료",
+       "tone": "ok"
+      },
+      {
+       "t": "초안 파일",
+       "d": "downloads/onsan_coffee_blog_draft_2026-11-27.md — 바로 붙여넣기 가능",
+       "m": "파일"
+      }
+     ]
+    },
+    {
+     "title": "받아 둔 자료 · 기한",
+     "items": [
+      {
+       "t": "리프아트웍스 깨고봉 참기름 350ml 촬영본",
+       "d": "아카이브.zip 313MB · 7일 보관·100회 제한 · 샘플 회수 시 업체명 반품 접수",
+       "m": "~12-04",
+       "tone": "warn"
+      },
+      {
+       "t": "SSG.COM 2027 설 명절 사전매장",
+       "d": "PO시스템 행사게시판에 시트 기입해 답변",
+       "m": "~12-09",
+       "tone": "warn"
+      }
+     ]
+    },
+    {
+     "title": "진행 중",
+     "items": [
+      {
+       "t": "아정당 PPL",
+       "d": "2026 4Q~2027 1Q 브랜디드/PPL 협업 문의 — 회신 조건 4가지 대기",
+       "m": "대기",
+       "tone": "warn"
+      },
+      {
+       "t": "최쎄오 블로그",
+       "d": "주제 한 줄만 주시면 에세이 톤 초안·제목 작성",
+       "m": "준비",
+       "tone": "ok"
+      },
+      {
+       "t": "온산커피 인스타그램",
+       "d": "12월 달력 행이 '제작완료'로 업로드 예약 전 (디벨롭어스) · 광고비 잔액 720,870원",
+       "m": "미완",
+       "tone": "warn"
+      },
+      {
+       "t": "the-bull 블로그 상태",
+       "d": "저작권 우려로 주제 분류 기능 제한 안내 — 발행 시 확인",
+       "m": "참고",
+       "tone": "muted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grants",
+   "icon": "📊",
+   "label": "지원사업",
+   "title": "지원사업",
+   "sub": "D-day · 신규 공고 · 매일 09:30 자동 점검",
+   "groups": [
+    {
+     "title": "D-3 · 11-30(월) 마감 6건 (오늘이 마지막 평일)",
+     "items": [
+      {
+       "t": "미국 관세정책 대응 심층컨설팅",
+       "d": "KOTRA · 원산지 판정·사전심사·검증대응 무료 컨설팅 (미국 수출 또는 예정)",
+       "m": "11-30",
+       "tone": "danger",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117546"
+      },
+      {
+       "t": "미국 현지 변호사·관세사 1:1 온라인 상담",
+       "d": "KOTRA · 통관·서류·원산지 1시간 상담 — 희망일 5일 전 신청 필수",
+       "m": "실질 오늘",
+       "tone": "danger",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117599"
+      },
+      {
+       "t": "해외규격인증획득지원(전략지원)",
+       "d": "중기부·KTR · 인증·시험·컨설팅비 50~70%, 기업당 4건·최대 1억 원",
+       "m": "11-30",
+       "tone": "danger",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124978"
+      },
+      {
+       "t": "온라인수출플랫폼 수출계약 대응",
+       "d": "중진공 · 바이어 문의 검증 + 무역전문가 1:1 계약 검토 (고비즈코리아 입점 기업)",
+       "m": "11-30",
+       "tone": "danger",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127265"
+      },
+      {
+       "t": "울주군 해외지사화 참가비 지원",
+       "d": "참가비 80%·최대 300만 원 · KOTRA 지사화 선정·참가비 납부 완료 기업",
+       "m": "11-30 05:00",
+       "tone": "danger",
+       "link": "https://www.ulju.ulsan.kr/trade/sub/?mcode=0402010000&mode=2&no=66"
+      },
+      {
+       "t": "해외공공조달 시장진출",
+       "d": "울산경제일자리진흥원 · G-PASS 취득비 90%·최대 560만 원",
+       "m": "선착순",
+       "tone": "warn",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121892"
+      }
+     ]
+    },
+    {
+     "title": "진행 중 · 결과 대기",
+     "items": [
+      {
+       "t": "한수원 Win-Win 완료보고서",
+       "d": "11-23 재전송분 반송 0건 접수 · KPC 담당자 11-20 이후 회신 없음",
+       "m": "진행",
+       "tone": "warn"
+      },
+      {
+       "t": "울주군 고향사랑기부제",
+       "d": "답례품 공급업체 신청 완료(11-08) — 선정 발표",
+       "m": "11-30 11:00",
+       "tone": "danger"
+      },
+      {
+       "t": "리프이노베이션 상세페이지 제작지원",
+       "d": "온라인 활용교육 ZOOM · 드랩아트 계정 사전 로그인·5~10분 전 접속",
+       "m": "11-30 14:00",
+       "tone": "warn"
+      },
+      {
+       "t": "창업도시 제조 스타트업-소공인 협업",
+       "d": "울산창조경제혁신센터 · 컨소시엄 필요·현금 지원 없음(참고)",
+       "m": "12-09",
+       "tone": "muted",
+       "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128136"
+      }
+     ]
+    },
+    {
+     "title": "신청 전 확인할 전제",
+     "items": [
+      {
+       "t": "수출 실적·수출면장",
+       "d": "해외규격인증·지사화 신청 가능 여부 판단",
+       "m": "확인",
+       "tone": "muted"
+      },
+      {
+       "t": "고비즈코리아 입점 여부",
+       "d": "수출계약 대응 신청 조건",
+       "m": "확인",
+       "tone": "muted"
+      },
+      {
+       "t": "2026 KOTRA 지사화 선정·납부 이력",
+       "d": "울주군 참가비 지원 조건",
+       "m": "확인",
+       "tone": "muted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memo",
+   "icon": "📝",
+   "label": "메모",
+   "title": "메모",
+   "sub": "기한 체크 · 미결 사안",
+   "groups": [
+    {
+     "title": "기한 체크",
+     "items": [
+      {
+       "t": "지원사업 6건 접수 판단",
+       "d": "11-30 마감 · 주말이 끼어 실질 오늘",
+       "m": "D-3",
+       "tone": "danger"
+      },
+      {
+       "t": "리프아트웍스 촬영본 다운로드",
+       "d": "깨고봉 참기름 350ml (313MB)",
+       "m": "12-04",
+       "tone": "warn"
+      },
+      {
+       "t": "SSG.COM 설 명절 사전매장 시트",
+       "d": "PO시스템 행사게시판 기입",
+       "m": "12-09",
+       "tone": "warn"
+      },
+      {
+       "t": "울주군 성과공유회",
+       "d": "울주군청 1층 문수홀",
+       "m": "12-17",
+       "tone": "ok"
+      },
+      {
+       "t": "장기 미사용 계좌",
+       "d": "12-18까지 입출금 1회 없으면 12-19 거래중지",
+       "m": "12-18",
+       "tone": "warn"
+      },
+      {
+       "t": "네이버페이 고객확인 재이행",
+       "d": "미완료 시 결제·송금·충전 제한",
+       "m": "~12-20",
+       "tone": "warn"
+      },
+      {
+       "t": "카드 명세서 수령 방법 변경",
+       "d": "빌레터 종료 — 12-16 18:00까지",
+       "m": "12-16",
+       "tone": "danger"
+      },
+      {
+       "t": "온산커피 공식몰 호스팅",
+       "d": "만료 복구 제안 카드 열려 있음 (응답 없음)",
+       "m": "12-05",
+       "tone": "warn"
+      }
+     ]
+    },
+    {
+     "title": "미결 사안",
+     "items": [
+      {
+       "t": "블로그 2단계 인증",
+       "d": "the-bull 블로그 임시저장 — OTP 6자리 또는 알림 승인 필요",
+       "m": "막힘",
+       "tone": "danger"
+      },
+      {
+       "t": "KPC 컨설턴트",
+       "d": "한수원 별첨 3가지 수정 요청 후 무응답 — 필요 시 전화 확인",
+       "m": "무응답",
+       "tone": "warn"
+      },
+      {
+       "t": "아정당 PPL 회신",
+       "d": "단가·고정댓글/더보기란·시청자 연령/성비·업로드 시기",
+       "m": "대기",
+       "tone": "warn"
+      },
+      {
+       "t": "비비푸드 결과보고서",
+       "d": "노션 5대 과제 중 마지막 — 작성 지원 대기",
+       "m": "대기",
+       "tone": "warn"
+      },
+      {
+       "t": "씨앤컴 정산 서류",
+       "d": "사업자등록증·통장사본·이체확인증 회신 (기제출 시 생략)",
+       "m": "대기",
+       "tone": "warn"
+      },
+      {
+       "t": "12-17 겹치는 일정",
+       "d": "기존 '울주군 마을공동체 행사' 삭제 정리 여부",
+       "m": "미확인",
+       "tone": "muted"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "footer": "화면 내용은 data.json에서 불러옵니다 · 김비서가 이 파일을 갱신하면 ↻ 새로고침으로 최신이 됩니다."
+};
+
+let DATA = FALLBACK;
+let activeTab = "map";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tone = (t) => (t ? " " + t : "");
+
+function tag(text, t) {
+  if (!text) return "";
+  return `<span class="tag${tone(t)}">${esc(text)}</span>`;
+}
+
+function rowHTML(it) {
+  const title = it.link
+    ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.t)} ↗</a>`
+    : esc(it.t);
+  return `<div class="card row">
+    <div class="row-top"><div class="row-t">${title}</div>${tag(it.m, it.tone)}</div>
+    ${it.d ? `<div class="row-d">${esc(it.d)}</div>` : ""}
+  </div>`;
+}
+
+function render() {
+  const h = DATA.header || {};
+  $("#avatar").textContent = h.avatar || "👑";
+  $("#appTitle").textContent = h.title || "더불스 비서실";
+  $("#appSub").textContent = h.sub || "";
+  $("#appStatus").innerHTML = `<i></i>${esc(h.status || "가동 중")}`;
+  $("#updated").textContent = DATA.updatedLabel ? "김비서 · " + DATA.updatedLabel : "";
+  $("#foot").textContent = DATA.footer || "";
+
+  $("#tabs").innerHTML = DATA.tabs.map((t) => `
+    <button type="button" class="tab${t.id === activeTab ? " on" : ""}" data-tab="${esc(t.id)}">
+      <span class="ic">${t.icon || ""}</span><span>${esc(t.label)}</span>
+    </button>`).join("");
+
+  renderView();
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.addEventListener("click", () => { activeTab = b.dataset.tab; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  });
+}
+
+function renderView() {
+  const view = $("#view");
+  if (activeTab === "map") {
+    view.innerHTML = mapHTML();
+    document.querySelectorAll(".pin").forEach((p) => p.addEventListener("click", () => openPart(p.dataset.part)));
+    document.querySelectorAll("[data-part-row]").forEach((p) => p.addEventListener("click", () => openPart(p.dataset.partRow)));
+    const chipBtn = $("#motionChip");
+    if (chipBtn) {
+      chipBtn.addEventListener("click", () => {
+        const map = $("#officeMap");
+        if (!map) return;
+        map.classList.toggle("moving");
+        const on = map.classList.contains("moving");
+        chipBtn.dataset.on = on ? "1" : "0";
+        chipBtn.textContent = on ? "✨ 움직임 ON" : "✨ 움직임 OFF";
+        chipBtn.classList.toggle("dim", !on);
+      });
+    }
+    return;
+  }
+  const tab = DATA.tabs.find((t) => t.id === activeTab);
+  if (!tab) { view.innerHTML = ""; return; }
+  view.innerHTML = `
+    <div class="hero">
+      <h2>${esc(tab.title || tab.label)}</h2>
+      <p>${esc(tab.sub || "")}</p>
+    </div>
+    ${(tab.groups || []).map((g) => `
+      <div class="sec">
+        <div class="sec-hd"><h3>${esc(g.title)}</h3>${g.note ? `<span class="sub">${esc(g.note)}</span>` : ""}</div>
+        <div class="rows">${g.items.map(rowHTML).join("")}</div>
+      </div>`).join("")}`;
+}
+
+function mapHTML() {
+  const hero = DATA.hero || {};
+  const chips = DATA.chips || [];
+  const pins = DATA.parts.map((p) => `
+    <button type="button" class="pin" data-part="${esc(p.id)}" style="left:${p.x}%;top:${p.y}%">
+      <span>${p.emoji}</span>${esc(p.name)}
+    </button>`).join("");
+
+  return `
+    <div class="card hero">
+      <span class="badge">${esc(hero.badge || "👑 더불스 비서실 본부")}</span>
+      <h2>${esc(hero.title || "")}</h2>
+      <p>${esc(hero.desc || "")}</p>
+    </div>
+
+    <div class="chips">
+      <button type="button" class="chip" id="motionChip" data-on="1">${esc(chips[0] || "✨ 움직임 ON")}</button>
+      ${chips.slice(1).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}
+    </div>
+
+    <div class="card map-card">
+      <div class="map moving" id="officeMap">
+        <img src="office-map.png" alt="더불스 비서실 오피스 맵" width="1254" height="1254">
+        ${pins}
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-hd"><h3>파트 바로가기</h3><span class="sub">눌러서 상세 보기</span></div>
+      <div class="tap-list">
+        ${DATA.parts.map((p) => `
+          <button type="button" class="tap-row" data-part-row="${esc(p.id)}">
+            <span class="tap-emoji">${p.emoji}</span>
+            <span class="tap-txt"><b>${esc(p.name)}</b><small>${esc(p.headline || p.role)}</small></span>
+            ${tag(p.status, p.tone)}
+          </button>`).join("")}
+      </div>
+    </div>`;
+}
+
+function openPart(id) {
+  const p = DATA.parts.find((x) => x.id === id);
+  if (!p) return;
+  const sheet = $("#sheet");
+  sheet.innerHTML = `
+    <div class="grab"></div>
+    <div class="sheet-hd">
+      <span class="tap-emoji">${p.emoji}</span>
+      <div class="who">
+        <h3 id="sheetTitle">${esc(p.name)}</h3>
+        <p>${esc(p.role || "")}</p>
+      </div>
+      ${tag(p.status, p.tone)}
+    </div>
+    ${p.headline ? `<p class="sheet-lead">${esc(p.headline)}</p>` : ""}
+    <div class="rows">${(p.items || []).map(rowHTML).join("")}</div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-close="1">닫기</button>
+      ${p.tab ? `<button type="button" class="btn primary" data-go="${esc(p.tab)}">${esc(p.tabLabel || "탭")} 탭으로</button>` : ""}
+    </div>`;
+  $("#sheetBg").classList.add("on");
+  sheet.classList.add("on");
+  document.body.classList.add("lock");
+  sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheet));
+  const go = sheet.querySelector("[data-go]");
+  if (go) go.addEventListener("click", () => { const t = go.dataset.go; closeSheet(); activeTab = t; render(); window.scrollTo({ top: 0, behavior: "auto" }); });
+}
+
+function closeSheet() {
+  $("#sheetBg").classList.remove("on");
+  $("#sheet").classList.remove("on");
+  document.body.classList.remove("lock");
+}
+
+$("#sheetBg").addEventListener("click", closeSheet);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+$("#reload").addEventListener("click", () => boot(true));
+
+async function boot(manual) {
+  try {
+    const res = await fetch("data.json", { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.parts && json.tabs) DATA = json;
+    }
+  } catch (e) {
+    /* file:// 로 열면 fetch가 막히므로 내장 데이터를 씁니다 */
+  }
+  render();
+  if (manual) {
+    const b = $("#reload");
+    const old = b.textContent;
+    b.textContent = "✓ 최신";
+    setTimeout(() => { b.textContent = old; }, 1400);
+  }
+}
+
+boot(false);
+</script>
+</body>
+</html>
